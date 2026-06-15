@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="branding">
+        <div class="brand-mark">T</div>
+        <div>
+          <h1>Task Manager</h1>
+          <p>Stay organised and productive</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- Add / Edit form -->
+      <section class="card" aria-labelledby="formHeading">
+        <h2 id="formHeading" class="section-title">Add Task</h2>
+        <form id="taskForm" novalidate>
+          <div class="form-group">
+            <label for="taskTitle">Task Title</label>
+            <input type="text" id="taskTitle" placeholder="Enter task title" required />
+            <div class="field-error" id="titleError" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" rows="3" placeholder="Add details, links, or notes"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="taskDueDate">Due Date</label>
+              <input type="date" id="taskDueDate" required />
+              <div class="field-error" id="dateError" role="alert" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button type="submit" class="btn btn-primary" id="addTaskBtn">Add Task</button>
+            <button type="button" class="btn btn-ghost" id="clearFormBtn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Search + filters -->
+      <section class="card" aria-label="Search and filter">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label for="searchInput">Search</label>
+          <input type="search" id="searchInput" placeholder="Search by title or description…" />
+        </div>
+        <div class="filter-group" role="tablist" aria-label="Filter tasks">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="pending" role="tab" aria-selected="false">Pending</button>
+          <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+          <button class="filter-btn" data-filter="today" role="tab" aria-selected="false">Due Today</button>
+          <button class="filter-btn" data-filter="overdue" role="tab" aria-selected="false">Overdue</button>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="stats-grid" aria-label="Task stats">
+        <div class="stat-card">
+          <span id="totalCount" class="stat-num">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card">
+          <span id="pendingCount" class="stat-num">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-card">
+          <span id="completedCount" class="stat-num">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </section>
+
+      <!-- Task list -->
+      <section class="card" aria-labelledby="listHeading">
+        <div class="tasks-header">
+          <h2 id="listHeading">Task List</h2>
+          <p id="taskSummary" class="muted">Manage your tasks and stay on track.</p>
+        </div>
+        <div id="tasksContainer" class="tasks-container" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>© 2026 Task Manager</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <template id="emptyStateTpl">
+    <div class="empty-state">
+      <div class="empty-icon">🗂️</div>
+      <p>No tasks match your filters. Adjust your search or add a new task.</p>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
